@@ -1,180 +1,131 @@
+# PixelHarbor Studio
 
-# 🌐 PixelHarbor Studio
-### Modern Web Design Agency Website
+An imagined web design studio for small businesses, schools and charities.
+Visitors browse sample projects, build an itemised price quote for their own website, and book a free call with the quote attached.
 
-PixelHarbor Studio is a responsive, multi-page website developed as a Web Programming course project. It represents a fictional web design agency that provides website development solutions for small businesses, restaurants, clinics, schools, and charities.
-
-The platform allows visitors to explore services, view sample projects, calculate estimated website costs, and book a consultation.
-
----
-
-## 🚀 Project Overview
-
-PixelHarbor Studio demonstrates how HTML5, CSS3, and JavaScript can work together to create a modern, accessible, responsive, and interactive website.
-
-**Project Type:** Web Programming Course Project  
-**Industry:** Web Design & Development  
-**Target Audience:** Small Businesses, Restaurants, Clinics, Schools, and Charities  
-**Location Focus:** China
+> **Course project:** Web Programming, Class 15 (Planning a Complete Website)
+> **Author:** AHMMED MD KAIUM · Student ID 2025510423 · Software Engineering · Class 2551801
+> All clients, projects and prices are **imagined sample data**.
 
 ---
 
-## ✨ Key Features
+## How to open the site
 
-- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
-- **Modern UI:** Clean, professional interface with reusable components.
-- **Dark Mode:** Switch between light and dark themes.
-- **Mobile Navigation:** Responsive navigation menu for smaller screens.
-- **Service Packages:** Four website development packages with sample pricing.
-- **Portfolio Showcase:** Display sample projects and individual case studies.
-- **Instant Quote Estimator:** Calculate estimated website development costs.
-- **Testimonial Slider:** Interactive customer testimonial section.
-- **Contact & Booking:** Contact page for consultation requests.
-- **Accessibility:** Semantic HTML, ARIA attributes, and keyboard-friendly navigation.
-- **SEO Optimization:** Meta descriptions, Open Graph tags, and structured data.
-- **Multi-page Architecture:** Organized pages with shared styling and JavaScript.
+No installation and no server are needed.
+
+1. Extract the ZIP file.
+2. Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari).
 
 ---
 
-## 🛠️ Technologies Used
+## Pages (7)
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure and content |
-| CSS3 | Styling, layouts, and responsive design |
-| JavaScript | Interactive functionality |
-| JSON-LD | Structured data for search engines |
-| SVG | Scalable logos, icons, and illustrations |
+| Page | File | Purpose |
+|------|------|---------|
+| Home | `index.html` | Explains the studio, shows four packages, recent work and a testimonial slider |
+| Services | `pages/services.html` | Four packages and eight add-on features with prices |
+| Portfolio | `pages/portfolio.html` | Live search, category filter and sort of eight sample projects |
+| Case study | `pages/project.html` | Challenge, solution and result of one project (reads `?project=`) |
+| Quote estimator | `pages/quote.html` | Itemised price and delivery time calculator |
+| Process & FAQ | `pages/process.html` | Five-step process and FAQ accordion |
+| Book a call | `pages/contact.html` | Booking request form with the quote attached |
 
 ---
 
-## 📂 Project Structure
+## Main features
 
-```text
-PixelHarbor-Studio/
-│
+### Feature 1: Live portfolio filter (`js/portfolio.js`)
+- Search by name, tag or year while typing.
+- Category chips (toggle buttons) and a sort menu (newest / A-Z).
+- Live status message, empty state and a Clear button.
+- The filter is written into the address bar (`?q=…&cat=…&sort=…`) and restored when the page opens, so a filtered view can be bookmarked or shared.
+
+### Feature 2: Quote estimator (`js/quote.js`)
+- Inputs: package, number of pages, add-on features, client type, maintenance plan and optional deadline.
+- Validation with specific error messages; focus moves to the first invalid field.
+- Result: itemised table, total, delivery time in weeks, rush fee (25% or 50% when the deadline is shorter than normal) and discounts (non-profit 10%, student 15%).
+- Currency switch between yuan (¥) and US dollars ($, planning rate 7.2 ¥ per $).
+- Quotes can be **saved** (browser `localStorage`), **loaded**, **deleted** and **printed**.
+
+### Connected service
+```
+portfolio.html
+  → project.html?project=<id>
+    → quote.html?project=<id>
+      → contact.html?quote=<id>&service=<id>&total=<n>&weeks=<n>
+```
+Each page reads the selection with `URLSearchParams` and shows it to the visitor. An unknown or missing id shows a friendly fallback.
+Services also link with a fragment (`services.html#business`, highlighted with the CSS `:target` rule) and with `quote.html?service=<id>`.
+
+### Professional extras
+- Light / dark theme that follows the device setting and remembers the visitor's choice
+- Sticky header, breadcrumbs, skip link and back-to-top button
+- Toast messages, testimonial slider and FAQ accordion with Open all / Close all
+- Booking confirmation with a reference number and a downloadable `.txt` copy of the request
+- Print stylesheet (a printed quote shows only the quote)
+- Meta description, Open Graph tags and JSON-LD structured data
+
+### Accessibility and responsiveness
+- Semantic landmarks, labelled fields, fieldsets and legends
+- Visible keyboard focus, keyboard-operable controls
+- `aria-live` status messages, `aria-invalid` on wrong fields
+- `prefers-reduced-motion` support
+- Cards become one column below 31rem; the menu collapses behind a button below 48rem
+
+---
+
+## Project structure
+
+```
+PixelHarbor_Studio/
 ├── index.html
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   ├── data.js
-│   ├── main.js
-│   └── home.js
-│
-├── images/
-│   ├── logo.svg
-│   ├── favicon.svg
-│   ├── riverside.svg
-│   ├── campusswap.svg
-│   ├── tea-tales.svg
-│   └── jade-garden.svg
-│
+├── Project_Report.docx
+├── README.md
 ├── pages/
 │   ├── services.html
 │   ├── portfolio.html
+│   ├── project.html
 │   ├── quote.html
 │   ├── process.html
-│   ├── contact.html
-│   └── project.html
-│
-└── README.md
+│   └── contact.html
+├── css/
+│   └── style.css          # one shared stylesheet (light + dark theme variables)
+├── js/
+│   ├── data.js            # ALL data: services, features, projects, helpers
+│   ├── main.js            # menu, theme toggle, back-to-top, toast, footer year
+│   ├── home.js            # testimonial slider
+│   ├── portfolio.js       # Feature 1
+│   ├── project.js         # case study page
+│   ├── quote.js           # Feature 2
+│   ├── process.js         # FAQ open/close all
+│   └── contact.js         # booking form
+└── images/
+    ├── logo.svg
+    ├── favicon.svg
+    └── (eight sample website mock-ups, .svg)
 ```
 
----
-
-## 💼 Website Development Packages
-
-| Package | Starting Price |
-|---|---:|
-| Landing Page | ¥2,000 |
-| Business Website | ¥4,500 |
-| Online Shop | ¥9,000 |
-| Custom Web App | ¥15,000 |
-
-*All prices are illustrative sample data for this academic project.*
+Script order on every page: `data.js` → `main.js` → page script.
 
 ---
 
-## 📸 Featured Projects
+## How to change the content
 
-### 1. CampusSwap
-A student marketplace platform designed for exchanging books, study materials, and university equipment.
-
-### 2. Tea & Tales Shop
-An online boutique combining tea and books with a simple shopping experience.
-
-### 3. Jade Garden Restaurant
-A restaurant website featuring an online menu and table booking functionality.
-
----
-
-## ⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/YOUR-USERNAME/PixelHarbor-Studio.git
-```
-
-**2. Navigate to the project folder**
-
-```bash
-cd PixelHarbor-Studio
-```
-
-**3. Open the project**
-
-Open `index.html` in your browser.
-
-Alternatively, use the **Live Server** extension in Visual Studio Code for a better development experience.
+| I want to… | Edit |
+|------------|------|
+| Change a package price or delivery time | `SERVICES` in `js/data.js` |
+| Add or change an add-on feature | `FEATURES` in `js/data.js` |
+| Add a portfolio project | Add an object to `PROJECTS` in `js/data.js` and an image in `images/` |
+| Change discounts | `CLIENT_TYPES` in `js/data.js` |
+| Change the rush-fee rule | `calculateQuote()` in `js/quote.js` |
+| Change colours | Variables at the top of `css/style.css` |
 
 ---
 
-## 🌍 Future Improvements
+## Code comments
 
-- Backend integration and database connectivity.
-- User registration and authentication.
-- Real-time appointment booking system.
-- Functional online shopping and payment integration.
-- Admin dashboard for managing projects and enquiries.
-- Multilingual support (English and Chinese).
-- Advanced animations and interactive UI components.
+Every HTML, CSS and JavaScript file contains detailed line-by-line comments that explain what each part does.
 
----
+## Credits
 
-## 🎓 Academic Information
-
-**Course:** Web Programming  
-**Department:** Software Engineering  
-**University:** East China University of Technology (ECUT)  
-**Class:** 2551801
-
----
-
-## 👨‍💻 Developer
-
-**AHMMED MD KAIUM**
-
-Software Engineering Student  
-East China University of Technology
-
-**Student ID:** 2025510423
-
----
-
-## 📄 License
-
-This project was developed for educational purposes as part of a university Web Programming course.
-
-All businesses, clients, projects, and prices displayed on this website are fictional sample content.
-
----
-
-<p align="center">
-  <strong>PixelHarbor Studio</strong><br>
-  Building Digital Experiences That Grow Businesses.
-</p>
+All HTML, CSS, JavaScript, the logo and the sample images were written for this project. No external libraries, fonts or images are used.
