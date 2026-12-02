@@ -1,0 +1,17 @@
+<!-- PixelHarbor Studio logo: three pixel squares forming a harbour mast + wordmark -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="t">
+  <!-- Accessible name for screen readers -->
+  <title id="t">PixelHarbor Studio logo</title>
+  <!-- Pixel square 1 (top, teal) -->
+  <rect x="8" y="6" width="14" height="14" rx="2" fill="#0e7c86"/>
+  <!-- Pixel square 2 (middle, orange accent) -->
+  <rect x="8" y="24" width="14" height="14" rx="2" fill="#f28c28"/>
+  <!-- Pixel square 3 (bottom, navy) -->
+  <rect x="26" y="24" width="14" height="14" rx="2" fill="#12263f"/>
+  <!-- Wave line under the squares = the harbour water -->
+  <path d="M4 50 q9 -10 18 0 t18 0 t18 0" fill="none" stroke="#0e7c86" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wordmark: Pixel in navy, Harbor in teal (fixed colours; the header shows the logo on a light badge so it works in both themes) -->
+  <text x="68" y="34" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" fill="#12263f">Pixel<tspan fill="#0e7c86">Harbor</tspan></text>
+  <!-- Small descriptor line -->
+  <text x="69" y="54" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4" fill="#5a6b7d">WEB STUDIO</text>
+</svg>

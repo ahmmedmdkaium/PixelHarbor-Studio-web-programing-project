@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Process and FAQ · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Our five-step web design process and answers to common questions.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Process and FAQ · PixelHarbor Studio">
+  <meta property="og:description" content="Our five-step web design process and answers to common questions.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote</a></li>
+          <li><a href="process.html" aria-current="page">Process &amp; FAQ</a></li>
+          <li><a href="contact.html">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb: shows the path to this page. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Process and FAQ</li></ol></nav>
+      <h1>How a project works</h1>
+      <p class="lead">Five clear steps from first call to launch, with a fixed price agreed before we start.</p>
+      <ol class="steps">
+        <li><strong>Free call.</strong> We listen to your goals, visitors and deadline.</li>
+        <li><strong>Fixed quote.</strong> We confirm price and timetable in writing.</li>
+        <li><strong>Design.</strong> You review page layouts on phone and desktop.</li>
+        <li><strong>Build and test.</strong> We code, then test with a keyboard and small screens.</li>
+        <li><strong>Launch and care.</strong> We publish the site and offer maintenance.</li>
+      </ol>
+      <h2>Frequently asked questions</h2>
+      <div class="btn-row">
+        <button class="btn btn--small" type="button" id="open-all">Open all</button>
+        <button class="btn btn--small" type="button" id="close-all">Close all</button>
+      </div>
+      <div id="faq" style="margin-top:1rem">
+        <!-- id="faq-price" allows a direct link: process.html#faq-price -->
+        <details id="faq-price"><summary>How accurate is the online quote?</summary><p>It is an estimate based on the package, pages and features you choose. After the free call we confirm a fixed price in writing.</p></details>
+        <!-- id="faq-time" allows a direct link: process.html#faq-time -->
+        <details id="faq-time"><summary>How long does a project take?</summary><p>Between one week for a landing page and about eight weeks for a custom web app. Extra pages and features add time.</p></details>
+        <!-- id="faq-edit" allows a direct link: process.html#faq-edit -->
+        <details id="faq-edit"><summary>Can I edit the website myself?</summary><p>Yes, if you add the admin dashboard feature. Otherwise our maintenance plans cover updates.</p></details>
+        <!-- id="faq-phone" allows a direct link: process.html#faq-phone -->
+        <details id="faq-phone"><summary>Will the website work on phones?</summary><p>Every page is designed for phone, tablet and desktop widths and checked with a keyboard.</p></details>
+        <!-- id="faq-lang" allows a direct link: process.html#faq-lang -->
+        <details id="faq-lang"><summary>Can the website be in English and Chinese?</summary><p>Yes. The bilingual feature creates both versions of every page.</p></details>
+      </div>
+      <div class="btn-row"><a class="btn btn--accent" href="quote.html">Get a quote</a><a class="btn" href="contact.html">Book a free call</a></div>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/process.js" defer></script>
+</body>
+</html>

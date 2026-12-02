@@ -1,0 +1,362 @@
+/* ==========================================================================
+   FILE: css/style.css  (ONE shared stylesheet for all seven pages)
+   PROJECT: PixelHarbor Studio   AUTHOR: AHMMED MD KAIUM (ID 2025510423)
+   CONTENTS: 1 Theme variables (light + dark)   2 Base   3 Layout helpers
+             4 Header/navigation   5 Buttons   6 Hero & sections   7 Cards
+             8 Forms   9 Tables & results   10 Components (FAQ, slider, toast)
+             11 Footer   12 Responsive rules   13 Print rules
+   ========================================================================== */
+
+/* ---------- 1. THEME VARIABLES: colours are defined ONCE; the dark theme only overrides them ---------- */
+:root {
+  /* Navy: headings, header, footer. */
+  --navy: #12263f;
+  /* Teal: links and primary accents. */
+  --teal: #0e7c86;
+  /* Darker teal for hover states and for text on light backgrounds (contrast). */
+  --teal-dark: #095c64;
+  /* Orange: call-to-action highlights. */
+  --orange: #f28c28;
+  /* Page background. */
+  --bg: #f4f7fa;
+  /* Card / panel surface. */
+  --surface: #ffffff;
+  /* Soft tinted surface (table footers, highlights). */
+  --tint: #e5f2f3;
+  /* Main text colour. */
+  --text: #1b2733;
+  /* Secondary text colour. */
+  --muted: #4a5b6c;
+  /* Borders and dividers. */
+  --line: #d3dde6;
+  /* Error colour with enough contrast on white. */
+  --error: #b3261e;
+  /* Success colour. */
+  --ok: #17693a;
+  /* Standard corner radius. */
+  --radius: 0.75rem;
+  /* Soft shadow for cards. */
+  --shadow: 0 2px 10px rgba(18, 38, 63, 0.10);
+  /* Tells the browser the theme is light (form controls, scrollbars). */
+  color-scheme: light;
+}
+
+/* DARK THEME: applied when <html data-theme="dark"> (set by js/main.js from the visitor's choice or system setting). */
+:root[data-theme="dark"] {
+  /* Dark page background. */
+  --bg: #0d1722;
+  /* Dark card surface. */
+  --surface: #162536;
+  /* Dark tint. */
+  --tint: #123036;
+  /* Light text. */
+  --text: #e8eef4;
+  /* Softer light text. */
+  --muted: #b2c0cd;
+  /* Dark borders. */
+  --line: #2b3f54;
+  /* Teal lightened so links are readable on dark backgrounds. */
+  --teal: #4fc3cd;
+  /* Hover teal. */
+  --teal-dark: #8fdde4;
+  /* Error colour lightened for dark backgrounds. */
+  --error: #ff8a80;
+  /* Success colour lightened. */
+  --ok: #7bd99a;
+  /* Stronger shadow on dark. */
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  /* Browser controls use dark styling. */
+  color-scheme: dark;
+}
+
+/* ---------- 2. BASE RULES ---------- */
+/* border-box: width includes padding and border, which makes layouts predictable. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Whole-page defaults. */
+body {
+  /* Remove the default 8px margin. */
+  margin: 0;
+  /* System font stack: fast to load and familiar to every visitor. */
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Comfortable line spacing for reading. */
+  line-height: 1.6;
+  /* Theme colours. */
+  background: var(--bg); color: var(--text);
+  /* Smooth colour change when the theme is toggled. */
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Headings share a bold look and tighter spacing. */
+h1, h2, h3 { line-height: 1.2; color: var(--text); }
+/* Page title size. */
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 0.5rem; }
+/* Section title size. */
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 2rem 0 0.75rem; }
+
+/* Images scale down with their container and never overflow. */
+img { max-width: 100%; height: auto; display: block; }
+
+/* Links: teal and underlined so they do not rely on colour alone. */
+a { color: var(--teal); text-underline-offset: 0.2em; }
+/* Hover colour. */
+a:hover { color: var(--teal-dark); }
+
+/* VISIBLE KEYBOARD FOCUS on every interactive element (accessibility requirement). */
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+/* .wrap centres content and limits line length on wide screens. */
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+/* Vertical space around the main content. */
+main { padding: 1.5rem 0 3rem; }
+/* Skip link: hidden until it gets keyboard focus. */
+.skip-link { position: absolute; top: -4rem; left: 0.5rem; background: var(--orange); color: #12263f; padding: 0.6rem 1rem; z-index: 100; font-weight: 700; }
+/* Slide the skip link into view on focus. */
+.skip-link:focus { top: 0.5rem; }
+/* Text for screen readers only. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Large intro paragraph under a page title. */
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 48rem; }
+/* Breadcrumb trail (shows where the visitor is). */
+.breadcrumb { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+/* Breadcrumb list is a plain horizontal list. */
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
+/* A slash separator after each crumb except the last. */
+.breadcrumb li + li::before { content: "/"; margin-right: 0.4rem; color: var(--muted); }
+
+/* ---------- 4. HEADER AND NAVIGATION (identical on every page) ---------- */
+/* Sticky header stays visible while scrolling. */
+.site-header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 4px solid var(--teal); }
+/* Row: logo left, menu + theme button right. */
+.header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+/* Logo sits on a light badge so the dark wordmark is readable in both themes. */
+.brand { display: inline-block; background: #fff; border-radius: var(--radius); padding: 0.2rem 0.7rem; }
+/* Logo height. */
+.brand img { height: 2.6rem; width: auto; }
+/* Group of nav + theme button. */
+.header-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+/* Navigation list as a horizontal row of pills. */
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem; }
+/* Each link is a pill with a large touch target. */
+.main-nav a { display: block; padding: 0.55rem 0.85rem; border-radius: 2rem; color: #fff; text-decoration: none; font-weight: 600; }
+/* Hover and current page highlight. */
+.main-nav a:hover, .main-nav a[aria-current="page"] { background: var(--teal); color: #fff; }
+/* Header icon buttons (theme + menu). */
+.icon-btn { background: transparent; color: #fff; border: 2px solid #ffffff80; border-radius: 2rem; padding: 0.45rem 0.9rem; font: inherit; font-weight: 600; cursor: pointer; }
+/* Hover state. */
+.icon-btn:hover { background: #ffffff22; }
+/* The menu button only appears on small screens (see responsive rules). */
+.menu-toggle { display: none; }
+
+/* ---------- 5. BUTTONS: one shared .btn class + modifier classes ---------- */
+/* Shared look for every button and link-button. */
+.btn { display: inline-block; padding: 0.7rem 1.3rem; border-radius: var(--radius); border: 2px solid var(--teal); background: var(--surface); color: var(--teal); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+/* Hover for default buttons. */
+.btn:hover { background: var(--tint); color: var(--teal-dark); }
+/* Modifier: primary (filled) button. */
+.btn--primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+/* Primary hover. */
+.btn--primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+/* Modifier: accent (orange) button for the single most important action. */
+.btn--accent { background: var(--orange); border-color: var(--orange); color: #12263f; }
+/* Accent hover. */
+.btn--accent:hover { background: #ffa24a; border-color: #ffa24a; color: #12263f; }
+/* Small button variant. */
+.btn--small { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+/* Disabled look. */
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+/* A row of buttons with wrapping. */
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+/* ---------- 6. HERO AND SECTIONS ---------- */
+/* Home page hero block. */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+/* Hero text column. */
+.hero-text { flex: 1 1 22rem; }
+/* Hero picture column. */
+.hero-art { flex: 1 1 18rem; }
+/* Row of statistics. */
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+/* Each statistic box. */
+.stats li { flex: 1 1 10rem; background: var(--tint); border-radius: var(--radius); padding: 1rem; text-align: center; }
+/* The big number. */
+.stats strong { display: block; font-size: 2rem; color: var(--teal-dark); }
+
+/* ---------- 7. CARDS ---------- */
+/* .card-list is the FLEX CONTAINER (parent). */
+.card-list { list-style: none; margin: 1.2rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+/* .card is the child; it follows the layout of its parent. */
+.card { flex: 1 1 16rem; max-width: 23rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+/* Modifier: featured card has an orange top border. */
+.card--featured { border-top: 5px solid var(--orange); }
+/* Card pictures fill the card width. */
+.card img { width: 100%; height: auto; }
+/* Card text area. */
+.card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+/* Card title. */
+.card h2, .card h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+/* Card paragraph grows so buttons align at the bottom. */
+.card p { margin: 0 0 0.8rem; flex: 1; }
+/* Price line in service cards. */
+.price { font-size: 1.4rem; font-weight: 800; color: var(--teal-dark); margin: 0 0 0.5rem; }
+/* Small label chips. */
+.badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 1rem; background: var(--tint); color: var(--text); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; margin: 0 0.3rem 0.3rem 0; }
+/* Container for chips. */
+.meta { margin: 0 0 0.5rem; flex: 0 0 auto !important; }
+/* Numbered process steps. */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 1.2rem 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+/* One step box with a number bubble. */
+.steps li { counter-increment: step; flex: 1 1 13rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1rem 1rem 3.4rem; position: relative; }
+/* Number bubble drawn by CSS. */
+.steps li::before { content: counter(step); position: absolute; left: 0.8rem; top: 0.9rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--teal); color: #fff; text-align: center; font-weight: 700; line-height: 1.9rem; }
+/* Service section on the Services page; the :target rule highlights the one linked from another page. */
+.service-section { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1rem; scroll-margin-top: 6rem; }
+/* THE :target RULE: the section whose id matches the URL fragment (#business) is highlighted. */
+.service-section:target { border-color: var(--orange); box-shadow: 0 0 0 4px #f28c2855; background: var(--tint); }
+/* Two-column layout for detail pages. */
+.two-col { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+/* Each column. */
+.two-col > * { flex: 1 1 20rem; }
+/* Big picture on the project page. */
+.detail-img { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; }
+
+/* ---------- 8. FORMS ---------- */
+/* White panel around a form. */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+/* Each label + control pair. */
+.field { margin-bottom: 1rem; }
+/* Labels and legends are bold. */
+.field label, .field legend { display: block; font-weight: 700; margin-bottom: 0.3rem; padding: 0; }
+/* All native text-like controls share one style. */
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="search"], input[type="date"], select, textarea { width: 100%; padding: 0.65rem 0.8rem; border: 2px solid var(--muted); border-radius: 0.5rem; font: inherit; background: var(--surface); color: var(--text); }
+/* Fieldset reset. */
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+/* Groups of checkboxes / radios: a responsive grid that becomes one column on phones. */
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.5rem 1rem; }
+/* One checkbox/radio row. */
+.choices label { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 400; margin: 0; }
+/* Larger native checkboxes. */
+.choices input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--teal); }
+/* Helper text under a field. */
+.hint { font-size: 0.9rem; color: var(--muted); margin: 0.2rem 0 0; }
+/* Error text: bold, red, with a symbol so colour is not the only cue. */
+.error { color: var(--error); font-weight: 700; margin: 0.3rem 0 0; }
+/* Prefix the error with a warning sign. */
+.error::before { content: "⚠ "; }
+/* Invalid field: thick red border. */
+[aria-invalid="true"] { border-color: var(--error) !important; border-width: 3px !important; }
+/* Status line that screen readers announce. */
+.status { font-weight: 700; color: var(--teal-dark); min-height: 1.6rem; }
+/* Horizontal filter bar. */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+/* Each filter field can grow. */
+.filter-bar .field { flex: 1 1 13rem; margin: 0; }
+/* Category chip buttons (toggle buttons). */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+/* A chip that is currently selected. */
+.chip[aria-pressed="true"] { background: var(--teal); color: #fff; }
+
+/* ---------- 9. TABLES AND RESULTS ---------- */
+/* Result / confirmation box. */
+.result { background: var(--tint); border: 2px solid var(--teal); border-radius: var(--radius); padding: 1.2rem; margin-top: 1.5rem; }
+/* Neutral dashed notice (empty states). */
+.notice { background: var(--surface); border: 2px dashed var(--muted); border-radius: var(--radius); padding: 1rem; }
+/* Wrapper lets wide tables scroll inside themselves on phones. */
+.table-scroll { overflow-x: auto; }
+/* Table base. */
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+/* Cells. */
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+/* Header cells use the navy brand colour. */
+th { background: var(--navy); color: #fff; }
+/* Footer row for totals. */
+tfoot td { font-weight: 800; background: var(--tint); }
+/* Right-align money columns. */
+.num { text-align: right; white-space: nowrap; }
+/* Saved quotes list. */
+.saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+/* One saved quote row. */
+.saved-list li { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 1rem; }
+
+/* ---------- 10. COMPONENTS ---------- */
+/* FAQ accordion built from native <details>. */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.2rem 1rem; margin-bottom: 0.6rem; }
+/* Clickable question line. */
+summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0; }
+/* Open state gets a teal left border. */
+details[open] { border-left: 5px solid var(--teal); }
+/* Testimonial slider box. */
+.slider { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 1.5rem; margin: 1.5rem 0; }
+/* Slider quote text. */
+.slider blockquote { margin: 0 0 0.6rem; font-size: 1.3rem; font-family: Georgia, serif; }
+/* Slider author. */
+.slider cite { color: #cfe9ec; }
+/* Slider buttons sit in a row. */
+.slider .btn { background: transparent; color: #fff; border-color: #fff; }
+/* Slider button hover. */
+.slider .btn:hover { background: #ffffff22; }
+/* Toast: a small message box that appears bottom-centre after an action. */
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(200%); background: var(--navy); color: #fff; padding: 0.8rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); z-index: 200; transition: transform 0.3s; max-width: 90vw; }
+/* Visible state: slides up. */
+.toast.show { transform: translateX(-50%) translateY(0); }
+/* Back-to-top button fixed in the bottom-right corner. */
+.to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; border-radius: 50%; width: 3rem; height: 3rem; padding: 0; background: var(--orange); border-color: var(--orange); color: #12263f; font-size: 1.3rem; }
+/* Hidden until the visitor scrolls down (the hidden attribute). */
+.to-top[hidden] { display: none; }
+/* Progress bar used in the quote result for budget/timeline visuals. */
+.bar { background: var(--line); border-radius: 1rem; height: 0.8rem; overflow: hidden; }
+/* Filled part of the bar; the width is set by JavaScript. */
+.bar > span { display: block; height: 100%; background: var(--teal); }
+
+/* ---------- 11. FOOTER ---------- */
+/* Footer band. */
+.site-footer { background: var(--navy); color: #dbe6ef; padding: 1.5rem 0; border-top: 4px solid var(--teal); }
+/* Footer columns. */
+.footer-cols { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+/* Each column. */
+.footer-cols > div { flex: 1 1 14rem; }
+/* Footer headings. */
+.site-footer h2 { color: #fff; font-size: 1.1rem; margin: 0 0 0.5rem; }
+/* Footer links are light and underlined. */
+.site-footer a { color: #8fdde4; }
+/* Footer lists. */
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+/* Footer text. */
+.site-footer p { margin: 0.3rem 0; font-size: 0.95rem; }
+
+/* ---------- 12. RESPONSIVE RULES ---------- */
+/* Phones (below 31rem): cards become ONE column and the hero is more compact. */
+@media (max-width: 31rem) {
+  /* Cards fill the full row. */
+  .card { flex-basis: 100%; max-width: none; }
+  /* Less padding in big boxes. */
+  .hero, .panel, .result { padding: 1rem; }
+  /* Tighter table cells so the quote table fits a phone screen. */
+  th, td { padding: 0.35rem 0.4rem; font-size: 0.85rem; }
+}
+/* Tablets and phones (below 48rem): the navigation collapses behind a Menu button. */
+@media (max-width: 48rem) {
+  /* Show the Menu button. */
+  .menu-toggle { display: inline-block; }
+  /* Navigation takes a whole row under the logo. */
+  .header-tools { flex-basis: 100%; justify-content: space-between; }
+  /* The nav list is hidden until JavaScript adds the "open" class. */
+  .main-nav { flex-basis: 100%; order: 3; }
+  .main-nav ul { display: none; flex-direction: column; }
+  /* Open state: vertical list. */
+  .main-nav ul.open { display: flex; }
+}
+/* Respect "reduce motion" settings: no animations or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+/* Otherwise allow smooth scrolling to fragment targets. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- 13. PRINT RULES: a printed quote shows only the useful content ---------- */
+@media print {
+  /* Hide navigation, buttons, forms and decorations when printing. */
+  .site-header, .site-footer, .btn-row, .to-top, .toast, .skip-link, form, .no-print { display: none !important; }
+  /* Use plain black on white and remove shadows. */
+  body { background: #fff; color: #000; }
+  .result { border: 1px solid #000; background: #fff; }
+}

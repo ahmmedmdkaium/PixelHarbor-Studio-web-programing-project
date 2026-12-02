@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Quote estimator · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Instant itemised website quote with delivery time, rush fee and currency switch.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Quote estimator · PixelHarbor Studio">
+  <meta property="og:description" content="Instant itemised website quote with delivery time, rush fee and currency switch.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html" aria-current="page">Quote</a></li>
+          <li><a href="process.html">Process &amp; FAQ</a></li>
+          <li><a href="contact.html">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb: shows the path to this page. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Quote estimator</li></ol></nav>
+      <h1>Instant quote estimator</h1>
+      <p class="lead">Choose a package and options. You get an itemised price and delivery time in seconds. Quotes can be saved, printed and sent to a booking request.</p>
+      <p id="carried" class="hint" role="status"></p>
+
+      <!-- FEATURE 2 FORM. novalidate turns off the browser's own pop-ups so our specific messages are used. -->
+      <form class="panel" id="quote-form" novalidate>
+        <!-- Package choice: radio buttons grouped by fieldset + legend. Options are added by quote.js. -->
+        <fieldset class="field">
+          <legend>1. Package</legend>
+          <div class="choices" id="service-choices"></div>
+          <p class="error" id="service-error" hidden></p>
+        </fieldset>
+        <!-- Number of pages. -->
+        <div class="field">
+          <label for="pages">2. Number of pages</label>
+          <input type="number" id="pages" inputmode="numeric" min="1" max="20" value="5" aria-describedby="pages-hint pages-error">
+          <p class="hint" id="pages-hint"></p>
+          <p class="error" id="pages-error" hidden></p>
+        </div>
+        <!-- Optional features: checkboxes. -->
+        <fieldset class="field">
+          <legend>3. Add-on features (optional)</legend>
+          <div class="choices" id="feature-choices"></div>
+        </fieldset>
+        <!-- Client type and maintenance menus. -->
+        <div class="field"><label for="client">4. Client type</label><select id="client"></select></div>
+        <div class="field"><label for="maintenance">5. Maintenance</label><select id="maintenance"></select></div>
+        <!-- Optional deadline. -->
+        <div class="field">
+          <label for="weeks">6. Deadline in weeks (optional)</label>
+          <input type="number" id="weeks" inputmode="numeric" min="1" max="52" aria-describedby="weeks-hint weeks-error">
+          <p class="hint" id="weeks-hint">A deadline shorter than our normal delivery time adds a rush fee.</p>
+          <p class="error" id="weeks-error" hidden></p>
+        </div>
+        <!-- Currency switch. -->
+        <fieldset class="field">
+          <legend>Show prices in</legend>
+          <div class="choices">
+            <label><input type="radio" name="currency" value="CNY" checked> Chinese yuan (¥)</label>
+            <label><input type="radio" name="currency" value="USD"> US dollars ($, about 7.2 ¥ per $)</label>
+          </div>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">Calculate my quote</button>
+      </form>
+
+      <!-- EMPTY STATE before the first calculation. -->
+      <p class="notice" id="empty-notice">Your itemised quote will appear here after you press the button.</p>
+
+      <!-- RESULT. tabindex="-1" lets JavaScript move focus here without adding it to the Tab order. -->
+      <section class="result" id="result" tabindex="-1" aria-labelledby="r-title" hidden>
+        <h2 id="r-title" style="margin-top:0">Your quote</h2>
+        <p id="r-summary"></p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Itemised quote</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead>
+            <tbody id="r-body"></tbody>
+            <tfoot><tr><td>Estimated total</td><td class="num" id="r-total"></td></tr></tfoot>
+          </table>
+        </div>
+        <p id="r-timing"></p>
+        <div class="btn-row">
+          <!-- CONNECTED SERVICE: this link carries the quote number, package, total and weeks. -->
+          <a class="btn btn--accent" id="book-link" href="contact.html">Book a call about this quote</a>
+          <button class="btn" type="button" id="save-btn">Save quote</button>
+          <button class="btn" type="button" id="print-btn">Print</button>
+        </div>
+      </section>
+
+      <!-- SAVED QUOTES: stored in this browser with localStorage. -->
+      <section class="no-print" aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved quotes</h2>
+        <p class="notice" id="saved-empty">No saved quotes yet. Calculate a quote and press <em>Save quote</em>.</p>
+        <ul class="saved-list" id="saved-list"></ul>
+        <div class="btn-row"><button class="btn btn--small" type="button" id="clear-saved">Delete all saved quotes</button></div>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quote.js" defer></script>
+</body>
+</html>

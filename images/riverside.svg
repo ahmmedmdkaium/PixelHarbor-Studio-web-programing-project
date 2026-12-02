@@ -1,0 +1,23 @@
+<!-- Mock-up thumbnail of the "riverside" website (decorative sample artwork) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+  <!-- Page background -->
+  <rect width="400" height="250" fill="#eaf1fb"/>
+  <!-- Browser bar with three dots -->
+  <rect width="400" height="26" fill="#ffffff"/>
+  <circle cx="14" cy="13" r="4" fill="#ff5f57"/><circle cx="28" cy="13" r="4" fill="#febc2e"/><circle cx="42" cy="13" r="4" fill="#28c840"/>
+  <!-- Site header in brand colour with fake logo and menu items -->
+  <rect y="26" width="400" height="34" fill="#2a5db0"/>
+  <rect x="16" y="36" width="60" height="14" rx="3" fill="#ffffff"/>
+  <rect x="250" y="40" width="30" height="6" rx="3" fill="#ffffffaa"/><rect x="290" y="40" width="30" height="6" rx="3" fill="#ffffffaa"/><rect x="330" y="40" width="30" height="6" rx="3" fill="#ffffffaa"/>
+  <!-- Hero text lines and button -->
+  <rect x="16" y="78" width="170" height="14" rx="3" fill="#2a5db0"/>
+  <rect x="16" y="100" width="130" height="8" rx="3" fill="#00000030"/>
+  <rect x="16" y="116" width="150" height="8" rx="3" fill="#00000030"/>
+  <rect x="16" y="138" width="70" height="22" rx="11" fill="#f28c28"/>
+  <!-- Hero picture placeholder -->
+  <rect x="214" y="72" width="170" height="96" rx="8" fill="#2a5db0" opacity="0.85"/>
+  <circle cx="299" cy="120" r="24" fill="#ffffff55"/>
+  <!-- Three feature cards -->
+  <rect x="16" y="182" width="112" height="52" rx="6" fill="#ffffff"/><rect x="144" y="182" width="112" height="52" rx="6" fill="#ffffff"/><rect x="272" y="182" width="112" height="52" rx="6" fill="#ffffff"/>
+  <rect x="26" y="192" width="40" height="8" rx="3" fill="#f28c28"/><rect x="154" y="192" width="40" height="8" rx="3" fill="#f28c28"/><rect x="282" y="192" width="40" height="8" rx="3" fill="#f28c28"/>
+</svg>

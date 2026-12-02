@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Portfolio · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Search and filter sample websites by industry, year and features.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Portfolio · PixelHarbor Studio">
+  <meta property="og:description" content="Search and filter sample websites by industry, year and features.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="quote.html">Quote</a></li>
+          <li><a href="process.html">Process &amp; FAQ</a></li>
+          <li><a href="contact.html">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb: shows the path to this page. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Portfolio</li></ol></nav>
+      <h1>Portfolio</h1>
+      <p class="lead">Eight imagined sample projects. Search, filter by industry and sort; the address bar keeps your filter so you can share it.</p>
+
+      <!-- FEATURE 1 controls. role="search" creates a search landmark. -->
+      <div class="panel" role="search">
+        <div class="filter-bar">
+          <div class="field">
+            <label for="search">Search by name, tag or year</label>
+            <input type="search" id="search" autocomplete="off" placeholder="Try: booking, 2026, shop">
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort"><option value="newest">Newest first</option><option value="name">Name A–Z</option></select>
+          </div>
+          <button class="btn" type="button" id="clear">Clear filter</button>
+        </div>
+        <!-- Category chips are created by portfolio.js; the group has a label for screen readers. -->
+        <div class="chips" id="chips" role="group" aria-label="Filter by industry"></div>
+      </div>
+
+      <!-- Live status announced by screen readers after every change. -->
+      <p class="status" id="status" role="status"></p>
+      <!-- Empty state explains what to do when nothing matches. -->
+      <div class="notice" id="empty" hidden><p><strong>No project matches.</strong> Check the spelling, try a shorter word such as "shop", or press <em>Clear filter</em>.</p></div>
+      <!-- Cards are inserted here by portfolio.js. -->
+      <ul class="card-list" id="results"></ul>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/portfolio.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Case study · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Challenge, solution and results of a PixelHarbor sample project.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Case study · PixelHarbor Studio">
+  <meta property="og:description" content="Challenge, solution and results of a PixelHarbor sample project.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="quote.html">Quote</a></li>
+          <li><a href="process.html">Process &amp; FAQ</a></li>
+          <li><a href="contact.html">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb with a live current item filled by project.js -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li aria-current="page" id="crumb">Case study</li></ol></nav>
+      <!-- CONTENT: filled from the ?project= value in the address. -->
+      <div id="content" hidden>
+        <h1 id="p-name">Case study</h1>
+        <p class="lead" id="p-summary"></p>
+        <p class="meta" id="p-meta"></p>
+        <div class="two-col">
+          <img id="p-image" class="detail-img" src="../images/logo.svg" alt="" width="400" height="250">
+          <section aria-labelledby="inc-title">
+            <h2 id="inc-title" style="margin-top:0">What we built</h2>
+            <ul id="p-included"></ul>
+          </section>
+        </div>
+        <h2>The challenge</h2><p id="p-challenge"></p>
+        <h2>Our solution</h2><p id="p-solution"></p>
+        <h2>The result</h2><p id="p-results"></p>
+        <!-- NEXT STEP: continue to the quote page with the same project id. -->
+        <div class="btn-row">
+          <a class="btn btn--accent" id="quote-link" href="quote.html">Get a quote</a>
+          <a class="btn" href="portfolio.html">Back to portfolio</a>
+        </div>
+        <!-- Previous and next case studies. -->
+        <nav aria-label="Other case studies" class="btn-row">
+          <a class="btn btn--small" id="prev-link" href="portfolio.html">← Previous</a>
+          <a class="btn btn--small" id="next-link" href="portfolio.html">Next →</a>
+        </nav>
+      </div>
+      <!-- FALLBACK: shown when the address has no valid project id. -->
+      <div id="missing" hidden>
+        <h1>Choose a project</h1>
+        <p class="lead">This page needs a project to show, but the address did not name one we know.</p>
+        <a class="btn btn--primary" href="portfolio.html">Go to the portfolio and choose a project</a>
+      </div>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/project.js" defer></script>
+</body>
+</html>

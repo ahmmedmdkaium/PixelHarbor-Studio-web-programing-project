@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Book a call · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Book a free 20-minute call and attach your quote.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Book a call · PixelHarbor Studio">
+  <meta property="og:description" content="Book a free 20-minute call and attach your quote.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote</a></li>
+          <li><a href="process.html">Process &amp; FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb: shows the path to this page. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Book a call</li></ol></nav>
+      <h1>Book a free 20-minute call</h1>
+      <p class="lead">Tell us about your project. If you came from the quote estimator, your quote is attached automatically.</p>
+      <p id="carried" class="hint" role="status"></p>
+
+      <form class="panel" id="contact-form" novalidate>
+        <!-- Name -->
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <!-- Email -->
+        <div class="field"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" aria-describedby="email-error"><p class="error" id="email-error" hidden></p></div>
+        <!-- Optional phone -->
+        <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" autocomplete="tel" aria-describedby="phone-error"><p class="error" id="phone-error" hidden></p></div>
+        <!-- Package -->
+        <div class="field"><label for="service">Package</label><select id="service"></select></div>
+        <!-- Date: native date picker -->
+        <div class="field"><label for="date">Preferred call date</label><input type="date" id="date" aria-describedby="date-error"><p class="error" id="date-error" hidden></p></div>
+        <!-- Message with live character counter -->
+        <div class="field">
+          <label for="message">About your project</label>
+          <textarea id="message" rows="5" maxlength="500" aria-describedby="counter message-error"></textarea>
+          <p class="hint" id="counter"></p>
+          <p class="error" id="message-error" hidden></p>
+        </div>
+        <!-- Consent checkbox -->
+        <div class="field">
+          <label style="font-weight:400"><input type="checkbox" id="consent" aria-describedby="consent-error"> I agree that PixelHarbor Studio may contact me about this request.</label>
+          <p class="error" id="consent-error" hidden></p>
+        </div>
+        <button class="btn btn--primary" type="submit">Send request</button>
+      </form>
+
+      <!-- LOCAL CONFIRMATION: names the visitor, reference, package and date. Hidden until valid. -->
+      <section class="result" id="confirm" tabindex="-1" aria-labelledby="confirm-title" hidden>
+        <h2 id="confirm-title" style="margin-top:0">Request recorded</h2>
+        <p id="confirm-text"></p>
+        <div class="btn-row"><a class="btn" id="download-link" href="#" download="request.txt">Download my request (.txt)</a><a class="btn" href="portfolio.html">Keep browsing the portfolio</a></div>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contact.js" defer></script>
+</body>
+</html>

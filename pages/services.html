@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- HTML5 document type: tells the browser to use modern standards mode. -->
+<html lang="en">
+<!-- lang="en": screen readers pick the right pronunciation; translators know the language. -->
+<head>
+  <!-- UTF-8 supports English, Chinese characters and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Responsive: the page width follows the device width instead of a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Unique title for every page (shown in the browser tab and search results). -->
+  <title>Services and prices · PixelHarbor Studio</title>
+  <!-- Short description for search engines. -->
+  <meta name="description" content="Four web design packages with starting prices, included pages and optional features.">
+  <!-- Open Graph tags: control how the page looks when shared in chat apps. -->
+  <meta property="og:title" content="Services and prices · PixelHarbor Studio">
+  <meta property="og:description" content="Four web design packages with starting prices, included pages and optional features.">
+  <meta property="og:type" content="website">
+  <!-- Browser UI colour on phones. -->
+  <meta name="theme-color" content="#12263f">
+  <!-- Favicon (small icon in the tab). -->
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <!-- The ONE shared stylesheet. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- Visible page starts here. -->
+<body>
+  <!-- Skip link: keyboard users jump straight to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: the same on every page, so visitors always know where they are. -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Logo: links to the home page; alt text names the destination. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="PixelHarbor Studio, home page" width="280" height="64"></a>
+      <!-- Tools: theme switch, phone menu button and the navigation. -->
+      <div class="header-tools">
+        <!-- Theme button: aria-pressed reports whether dark mode is on (set by main.js). -->
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+        <!-- Menu button: shown only on phones; aria-controls links it to the list below. -->
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      </div>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote</a></li>
+          <li><a href="process.html">Process &amp; FAQ</a></li>
+          <li><a href="contact.html">Book a call</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Breadcrumb: shows the path to this page. -->
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Services</li></ol></nav>
+      <h1>Services and prices</h1>
+      <p class="lead">Choose the package that matches your goal. Prices are starting prices in Chinese yuan; the quote estimator adds pages, features and deadlines.</p>
+      <!-- id="landing" makes this section a link target: services.html#landing -->
+      <section class="service-section" id="landing" aria-labelledby="landing-title">
+        <h2 id="landing-title" style="margin-top:0">Landing page <span class="badge">from ¥2,000</span></h2>
+        <p>One focused page that explains your offer and collects enquiries.</p>
+        <ul><li>Custom one-page design</li><li>Contact or enquiry form</li><li>Phone, tablet and desktop layouts</li><li>Basic SEO tags</li></ul>
+        <p class="hint">Includes 1 page; each extra page ¥500. Typical delivery from 1 week.</p>
+        <!-- CONNECTED SERVICE: the package id travels to the quote page in the query string. -->
+        <a class="btn btn--primary" href="quote.html?service=landing">Get a quote for Landing page</a>
+      </section>
+      <!-- id="business" makes this section a link target: services.html#business -->
+      <section class="service-section" id="business" aria-labelledby="business-title">
+        <h2 id="business-title" style="margin-top:0">Business website <span class="badge">from ¥4,500</span></h2>
+        <p>A complete multi-page website for a shop, clinic, school or restaurant.</p>
+        <ul><li>Five custom pages</li><li>Shared navigation and branding</li><li>Contact and map section</li><li>Accessibility checks</li></ul>
+        <p class="hint">Includes 5 pages; each extra page ¥600. Typical delivery from 3 weeks.</p>
+        <!-- CONNECTED SERVICE: the package id travels to the quote page in the query string. -->
+        <a class="btn btn--primary" href="quote.html?service=business">Get a quote for Business website</a>
+      </section>
+      <!-- id="shop" makes this section a link target: services.html#shop -->
+      <section class="service-section" id="shop" aria-labelledby="shop-title">
+        <h2 id="shop-title" style="margin-top:0">Online shop <span class="badge">from ¥9,000</span></h2>
+        <p>A product catalogue with a basket, so customers can order online.</p>
+        <ul><li>Product catalogue and detail pages</li><li>Shopping basket</li><li>Order summary page</li><li>Product search and filters</li></ul>
+        <p class="hint">Includes 8 pages; each extra page ¥700. Typical delivery from 6 weeks.</p>
+        <!-- CONNECTED SERVICE: the package id travels to the quote page in the query string. -->
+        <a class="btn btn--primary" href="quote.html?service=shop">Get a quote for Online shop</a>
+      </section>
+      <!-- id="webapp" makes this section a link target: services.html#webapp -->
+      <section class="service-section" id="webapp" aria-labelledby="webapp-title">
+        <h2 id="webapp-title" style="margin-top:0">Custom web app <span class="badge">from ¥15,000</span></h2>
+        <p>A tailored tool such as a booking system, marketplace or member portal.</p>
+        <ul><li>Six app screens</li><li>User-friendly dashboard</li><li>Data forms with validation</li><li>Technical documentation</li></ul>
+        <p class="hint">Includes 6 pages; each extra page ¥1,200. Typical delivery from 8 weeks.</p>
+        <!-- CONNECTED SERVICE: the package id travels to the quote page in the query string. -->
+        <a class="btn btn--primary" href="quote.html?service=webapp">Get a quote for Custom web app</a>
+      </section>
+      <h2>Add-on features</h2>
+      <p>Mix any of these into a package. Prices are added to the package price.</p>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Optional features and their prices</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Online booking form</th><td>Visitors choose a date and send a booking request.</td><td class="num">+¥800</td></tr>
+            <tr><th scope="row">English + Chinese versions</th><td>Every page is available in two languages.</td><td class="num">+¥1,500</td></tr>
+            <tr><th scope="row">News / blog section</th><td>Publish updates and articles.</td><td class="num">+¥1,000</td></tr>
+            <tr><th scope="row">Live search and filters</th><td>Visitors find items instantly as they type.</td><td class="num">+¥600</td></tr>
+            <tr><th scope="row">Payment checkout</th><td>Checkout flow connected to a payment provider.</td><td class="num">+¥2,000</td></tr>
+            <tr><th scope="row">Admin dashboard</th><td>Staff can update content without code.</td><td class="num">+¥3,000</td></tr>
+            <tr><th scope="row">SEO setup</th><td>Search-engine titles, descriptions and sitemap.</td><td class="num">+¥700</td></tr>
+            <tr><th scope="row">Visitor analytics</th><td>See how many people visit and what they read.</td><td class="num">+¥400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row"><a class="btn btn--accent" href="quote.html">Build my quote</a><a class="btn" href="process.html">How a project works</a></div>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <!-- Column 1: who we are -->
+      <div>
+        <h2>PixelHarbor Studio</h2>
+        <p>An imagined web design studio for small businesses, schools and charities. This is a Web Programming course project; all clients and prices are sample data.</p>
+      </div>
+      <!-- Column 2: quick links -->
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="services.html">Services and prices</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="quote.html">Quote estimator</a></li>
+          <li><a href="process.html">Process and FAQ</a></li>
+        </ul>
+      </div>
+      <!-- Column 3: author -->
+      <div>
+        <h2>Created by</h2>
+        <p>AHMMED MD KAIUM<br>Student ID 2025510423<br>Software Engineering, Class 2551801<br>© <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts at the end with defer: they run after the HTML exists. data.js first (shared data), main.js second (shared behaviour), page script last. -->
+  <script src="../js/data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
